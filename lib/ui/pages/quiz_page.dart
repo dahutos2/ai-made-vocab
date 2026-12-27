@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_routes.dart';
 import '../../data/models/quiz_result.dart';
@@ -166,20 +166,19 @@ class _QuizPageState extends ConsumerState<QuizPage> {
           return const Text('選択肢がありません');
         }
 
-        return Column(
-          children:
-              options.map((opt) {
-                return RadioListTile<String>(
-                  title: Text(opt),
-                  value: opt,
-                  groupValue: _userAnswers[_currentIndex],
-                  onChanged: (val) {
-                    setState(() {
-                      _userAnswers[_currentIndex] = val ?? '';
-                    });
-                  },
-                );
-              }).toList(),
+        return RadioGroup<String>(
+          groupValue: _userAnswers[_currentIndex],
+          onChanged: (value) {
+            setState(() {
+              _userAnswers[_currentIndex] = value ?? '';
+            });
+          },
+          child: Column(
+            children: [
+              for (final option in options)
+                RadioListTile<String>(title: Text(option), value: option),
+            ],
+          ),
         );
       },
     );
@@ -200,7 +199,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     );
 
     // 正解と選択肢をマージしてシャッフル
-    final allOptions = [correctAnswer, ...dummyOptions];
+    final allOptions = {correctAnswer, ...dummyOptions}.toList();
     allOptions.shuffle();
     return allOptions;
   }

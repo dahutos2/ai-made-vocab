@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/section.dart';
 import '../../data/models/wordbook.dart';
@@ -81,7 +81,7 @@ class _SectionManagementPageState extends ConsumerState<SectionManagementPage> {
                     ? _buildReorderableList(filteredSections)
                     : _buildSectionsList(filteredSections);
               },
-              loading: () => const LoadingIndicator(),
+              loading: () => const AppLoadingIndicator(),
               error: (err, stack) {
                 Logger.error('セクション一覧の取得に失敗しました', err, stack);
                 return ErrorDisplay(errorMessage: err.toString());
@@ -247,9 +247,6 @@ class _SectionManagementPageState extends ConsumerState<SectionManagementPage> {
       items: sections,
       onReorder: (oldIndex, newIndex) {
         setState(() {
-          if (oldIndex < newIndex) {
-            newIndex -= 1;
-          }
           final item = sections.removeAt(oldIndex);
           sections.insert(newIndex, item);
         });

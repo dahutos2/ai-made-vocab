@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ReorderableItemList<T> extends StatelessWidget {
   const ReorderableItemList({
@@ -20,7 +20,7 @@ class ReorderableItemList<T> extends StatelessWidget {
         final item = items[index];
         return itemBuilder(context, item, index);
       },
-      onReorder: onReorder,
+      onReorderItem: onReorder,
     );
   }
 }

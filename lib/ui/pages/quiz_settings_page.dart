@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_routes.dart';
 import '../../data/models/quiz_settings.dart';
@@ -164,7 +164,7 @@ class _QuizSettingsPageState extends ConsumerState<QuizSettingsPage> {
             ),
           );
         },
-        loading: () => const LoadingIndicator(),
+        loading: () => const AppLoadingIndicator(),
         error: (error, stack) => ErrorDisplay(errorMessage: error.toString()),
       ),
     );
@@ -180,7 +180,7 @@ class _QuizSettingsPageState extends ConsumerState<QuizSettingsPage> {
             const Text('単語帳を選択', style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             DropdownButtonFormField<Wordbook>(
-              value: _selectedWordbook,
+              initialValue: _selectedWordbook,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 contentPadding: EdgeInsets.symmetric(
@@ -237,7 +237,7 @@ class _QuizSettingsPageState extends ConsumerState<QuizSettingsPage> {
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<Section?>(
-              value: _selectedSection,
+              initialValue: _selectedSection,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 contentPadding: EdgeInsets.symmetric(

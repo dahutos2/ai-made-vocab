@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class LoadingIndicator extends StatelessWidget {
-  const LoadingIndicator({super.key});
+class AppLoadingIndicator extends StatelessWidget {
+  const AppLoadingIndicator({super.key});
 
   @override
   Widget build(BuildContext context) {
