@@ -235,15 +235,15 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['csv'],
       );
-      if (result == null || result.files.isEmpty) {
+      if (result == null) {
         _showStatus('ファイルが選択されませんでした');
         return;
       }
-      final filePath = result.files.single.path;
+      final filePath = result.path;
       if (filePath == null) {
         _showStatus('ファイルパスを取得できませんでした');
         return;
