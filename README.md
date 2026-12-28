@@ -25,15 +25,15 @@ Cursor を活用して開発されたシンプルで高機能な単語帳アプ�
 
 このアプリを動かすには、以下の環境が必要です。
 
-- Flutter SDK 3.7.2 以上
-- Dart SDK（Flutter に含まれています）
+- Flutter SDK 3.50.4（stable）
+- Dart SDK 3.14.4（Flutter 同梱）
 
 ### インストール手順
 
 ```bash
 # リポジトリをクローン
-git clone https://github.com/dahutos2/ai_made_vocab.git
-cd ai_made_vocab
+git clone https://github.com/dahutos2/ai-made-vocab.git
+cd ai-made-vocab
 
 # 依存パッケージをインストール
 flutter pub get

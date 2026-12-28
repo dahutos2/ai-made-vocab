@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_routes.dart';
 import '../../data/models/wordbook.dart';
@@ -78,7 +78,7 @@ class _WordbookListPageState extends ConsumerState<WordbookListPage> {
                     ? _buildReorderableList(filteredWordbooks)
                     : _buildWordbooksList(filteredWordbooks);
               },
-              loading: () => const LoadingIndicator(),
+              loading: () => const AppLoadingIndicator(),
               error: (err, stack) {
                 Logger.error('単語帳一覧の取得に失敗しました', err, stack);
                 return ErrorDisplay(errorMessage: err.toString());
@@ -275,9 +275,6 @@ class _WordbookListPageState extends ConsumerState<WordbookListPage> {
       items: wordbooks,
       onReorder: (oldIndex, newIndex) {
         setState(() {
-          if (oldIndex < newIndex) {
-            newIndex -= 1;
-          }
           final item = wordbooks.removeAt(oldIndex);
           wordbooks.insert(newIndex, item);
         });

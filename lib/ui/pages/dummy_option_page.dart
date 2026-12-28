@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/dummy_option.dart';
 import '../../data/models/section.dart';
@@ -82,7 +82,7 @@ class _DummyOptionPageState extends ConsumerState<DummyOptionPage> {
                 final filteredOptions = _filterOptions(options);
                 return _buildOptionsList(filteredOptions);
               },
-              loading: () => const LoadingIndicator(),
+              loading: () => const AppLoadingIndicator(),
               error: (err, stack) => ErrorDisplay(errorMessage: err.toString()),
             ),
           ),
@@ -101,7 +101,7 @@ class _DummyOptionPageState extends ConsumerState<DummyOptionPage> {
             const Text('単語帳を選択', style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             DropdownButtonFormField<Wordbook>(
-              value: _selectedWordbook,
+              initialValue: _selectedWordbook,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 contentPadding: EdgeInsets.symmetric(
@@ -159,7 +159,7 @@ class _DummyOptionPageState extends ConsumerState<DummyOptionPage> {
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<Section?>(
-              value: _selectedSection,
+              initialValue: _selectedSection,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 contentPadding: EdgeInsets.symmetric(

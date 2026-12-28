@@ -1,13 +1,6 @@
 name: Flutter Build CI
 
 on:
-  # ビルドに時間がかかるので、ワークフローからのみ実施
-  # pull_request:
-  #   branches:
-  #     - main
-  # push:
-  #   branches:
-  #     - main
   workflow_dispatch:
 
 jobs:
@@ -15,29 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
-        
-      - name: Cache Flutter SDK
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/sdks/flutter
-          key: ${{ runner.os }}-flutter-${{ hashFiles('.tool-versions') }}
-          restore-keys: |
-            ${{ runner.os }}-flutter-
+        uses: actions/checkout@v6
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.13.4'
-
-      - name: Cache Flutter dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.pub-cache
-          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pub-
+          flutter-version: '3.50.4'
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
@@ -49,29 +26,13 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Cache Flutter SDK
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/sdks/flutter
-          key: ${{ runner.os }}-flutter-${{ hashFiles('.tool-versions') }}
-          restore-keys: |
-            ${{ runner.os }}-flutter-
+        uses: actions/checkout@v6
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.13.4'
-
-      - name: Cache Flutter dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.pub-cache
-          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pub-
+          flutter-version: '3.50.4'
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
@@ -95,7 +56,7 @@ jobs:
       #     security unlock-keychain -p "" ~/Library/Keychains/build.keychain
       #     mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
       #     cp /tmp/profile.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-      
+
 
       # - name: Build iOS
       #   run: flutter build ios
